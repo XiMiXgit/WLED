@@ -562,6 +562,7 @@ bool deserializeConfig(JsonObject doc, bool fromFS) {
   CJSON(briMultiplier, light[F("scale-bri")]);
   CJSON(paletteBlend, light[F("pal-mode")]);
   CJSON(strip.autoSegments, light[F("aseg")]);
+  CJSON(BusManager::_linearBri, light[F("lin-bri")]);
 
   CJSON(gammaCorrectVal, light["gc"]["val"]); // default 2.2
   float light_gc_bri = light["gc"]["bri"] | 1.0f; // default to 1.0 (false)
@@ -1144,6 +1145,7 @@ void serializeConfig(JsonObject root) {
   setConfigValue(light, F("scale-bri"), briMultiplier);
   setConfigValue(light, F("pal-mode"), paletteBlend);
   setConfigValue(light, F("aseg"), strip.autoSegments);
+  setConfigValue(light, F("lin-bri"), BusManager::_linearBri);
 
   JsonObject light_gc = light.createNestedObject("gc");
   setConfigValue(light_gc, "bri", (gammaCorrectBri) ? gammaCorrectVal : 1.0f);  // keep compatibility

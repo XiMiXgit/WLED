@@ -475,6 +475,7 @@ void getSettingsJS(byte subPage, Print& settingsScript)
 
     printSetFormCheckbox(settingsScript,PSTR("GB"),gammaCorrectBri);
     printSetFormCheckbox(settingsScript,PSTR("GC"),gammaCorrectCol);
+    printSetFormCheckbox(settingsScript,PSTR("LB"),BusManager::_linearBri);
     dtostrf(gammaCorrectVal,3,1,nS); printSetFormValue(settingsScript,PSTR("GV"),nS);
     printSetFormValue(settingsScript,PSTR("TD"),transitionDelayDefault);
     printSetFormValue(settingsScript,PSTR("TP"),randomPaletteChangeTime);

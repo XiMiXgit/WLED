@@ -441,6 +441,7 @@ void handleSettingsSet(AsyncWebServerRequest *request, byte subPage)
     if (t <= 250) bootPreset = t;
     gammaCorrectBri = request->hasArg(F("GB"));
     gammaCorrectCol = request->hasArg(F("GC"));
+    BusManager::_linearBri = request->hasArg(F("LB"));
     gammaCorrectVal = request->arg(F("GV")).toFloat();
     if (gammaCorrectVal < 0.1f || gammaCorrectVal > 3) {
       gammaCorrectVal = 1.0f; // no gamma correction

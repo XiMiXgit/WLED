@@ -376,7 +376,9 @@ void BusDigital::setPixelColor(unsigned pix, uint32_t c) {
       c = autoWhiteCalc(c, cct.ww, cct.cw);
     }
     const uint8_t bri = _busPtr->getBusBri();
-    c = color_fade(c, bri, true); // apply software brightness scaling (no op for 16bit types, residual scale if HW current scaling is used)
+    // apply software brightness scaling (no op for 16bit types, residual scale if HW current scaling is used)
+    // AI: linear scaling option (same rounding as network/DDP buses, dim pixels fade to black instead of staying at minimum)
+    c = color_fade(c, bri, !BusManager::_linearBri);
     if (hasCCT()) {
       cct.cw = ((uint16_t)(cct.cw + 1) * bri) >> 8;
       cct.ww = ((uint16_t)(cct.ww + 1) * bri) >> 8;
@@ -1842,3 +1844,4 @@ std::vector<std::unique_ptr<Bus>> BusManager::busses;
 uint16_t BusManager::_gMilliAmpsUsed = 0;
 uint16_t BusManager::_gMilliAmpsMax = ABL_MILLIAMPS_DEFAULT;
 bool BusManager::_useABL = false;
+bool BusManager::_linearBri = false;
